@@ -204,16 +204,22 @@ export class DashboardPanel {
 
       const dirs = findLogsDirs();
       runtimeDebug('panel', 'logs-dirs-found', `count=${dirs.length}`);
-      if (dirs.length === 0) {
-        runtimeDebug('panel', 'loadData-no-dirs');
-        if (!this.disposed) {
-          try { this.panel.webview.html = getErrorHtml('No Copilot chat log directories found.'); } catch { /* disposed */ }
-        }
-        return;
-      }
 
       this.parseResult = await parseAllLogsViaWorker(dirs, progress => sendProgress(progress));
       if (this.disposed) return;
+
+      if (this.parseResult.sessions.length === 0) {
+        runtimeDebug('panel', 'loadData-no-sessions');
+        if (!this.disposed) {
+          const msg = [
+            'No AI session data found.',
+            'This extension reads local logs from VS Code, VS Code Insiders, or Cursor (GitHub Copilot chatSessions and Cursor Agent transcripts under ~/.cursor/projects), plus Claude Code (~/.claude), Codex (~/.codex), OpenCode, and Copilot CLI.',
+            'Use one of those tools in a workspace, then run "AI Engineer Coach: Reload Data".',
+          ].join(' ');
+          try { this.panel.webview.html = getErrorHtml(msg); } catch { /* disposed */ }
+        }
+        return;
+      }
       runtimeDebug('panel', 'parse-complete', `sessions=${this.parseResult.sessions.length} workspaces=${this.parseResult.workspaces.size}`);
       const sessionCount = this.parseResult.sessions.length;
 

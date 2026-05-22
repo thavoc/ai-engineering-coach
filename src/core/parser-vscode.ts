@@ -20,6 +20,7 @@ function isObj(v: unknown): v is Record<string, unknown> {
 
 export function harnessFromPath(logsDir: string): string {
   if (logsDir.includes('Code - Insiders')) return 'Local Agent (Insiders)';
+  if (logsDir.includes('Cursor')) return 'Local Agent (Cursor)';
   if (logsDir.includes('.copilot')) return 'GitHub Copilot CLI';
   return 'Local Agent';
 }
@@ -28,7 +29,7 @@ export function findVsCodeDirs(): string[] {
   const dirs: string[] = [];
   const home = process.env.HOME || process.env.USERPROFILE || '';
 
-  const editionFolders = ['Code', 'Code - Insiders'];
+  const editionFolders = ['Code', 'Code - Insiders', 'Cursor'];
 
   for (const edition of editionFolders) {
     let vsPath: string | undefined;

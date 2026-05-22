@@ -374,6 +374,10 @@ describe('harnessFromPath', () => {
   it('returns Local Agent for standard VS Code paths', () => {
     expect(harnessFromPath('/home/user/Library/Application Support/Code/User/workspaceStorage')).toBe('Local Agent');
   });
+
+  it('returns Cursor for Cursor paths', () => {
+    expect(harnessFromPath('/home/user/.config/Cursor/User/workspaceStorage')).toBe('Local Agent (Cursor)');
+  });
 });
 
 describe('parseSessionFile — basic VS Code session', () => {

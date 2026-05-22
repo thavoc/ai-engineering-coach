@@ -9,6 +9,7 @@ import { Workspace, Session } from './types';
 import { findClaudeDirs, parseClaudeSessions, parseClaudeSessionsAsync } from './parser-claude';
 import { findCodexDirs, parseCodexSessions } from './parser-codex';
 import { findOpenCodeDirs, parseOpenCodeSessions } from './parser-opencode';
+import { findCursorDirs, parseCursorSessions } from './parser-cursor';
 
 type WorkspaceMap = Map<string, Workspace>;
 
@@ -67,6 +68,16 @@ const EXTERNAL_HARNESSES: ExternalHarnessCollector[] = [
       }
     },
   },
+  {
+    name: 'Cursor',
+    collectSync(ctx) {
+      for (const cursorDir of findCursorDirs()) {
+        for (const session of parseCursorSessions(cursorDir)) {
+          addSession(ctx.workspaces, ctx.sessions, session, cursorDir);
+        }
+      }
+    },
+  },
 ];
 
 export interface ExternalHarnessProgressHandlers {
@@ -91,6 +102,7 @@ export const EXTERNAL_HARNESS_SET = new Set<string>([
   'Claude',
   'Codex',
   'OpenCode',
+  'Cursor',
 ]);
 
 export async function collectExternalHarnessesAsync(

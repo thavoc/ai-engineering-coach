@@ -20,6 +20,10 @@ The primary harness. AI Engineer Coach parses the chat panel logs that GitHub Co
 - Terminal command execution
 - Turn-by-turn conversation structure
 
+## Cursor
+
+Reads Cursor Agent conversation transcripts from `~/.cursor/projects/<workspace>/agent-transcripts/`. Captures user prompts, assistant replies, tool calls (Read, ApplyPatch, etc.), and file references. Subagent transcripts are excluded to avoid double-counting.
+
 ## Claude
 
 Parses session files from Anthropic's Claude CLI tool. Each session is read as a structured conversation with tool use, file edits, and terminal commands.
